@@ -5,6 +5,7 @@
  *  2.  Indicate when inputs are not valid for calculation.
  *  3.  Store valid inputs for calculation.
  *  4.  Show calculation results when calculation can be successful.
+ *  5.  Reset functionality.
  */
 
 
@@ -30,7 +31,6 @@ const resetButton = document.getElementById("reset-button");
 // ##   HELPER FUNCTIONS
 const indicateInputValidity = (id, value, validity) => {
     const indicatorNode = document.getElementById(id + "-label");
-    console.log("zero?", Number(value));
     // when input is valid
     if (validity) {
         if (
@@ -69,7 +69,6 @@ const storeValidInputs = (id, value, validity) => {
 
     // update store
     INPUT[property] = validity ? Number(value): 0;
-    console.log("update store:", INPUT);
 };
 const finalizeResult = (value) => {
     console.log("finalize:", typeof value, value);
@@ -80,11 +79,8 @@ const finalizeResult = (value) => {
 }
 const splitBill = (store) => {
     const splittedBill = store.billAmount / store.numberOfPayors;
-    console.log("bill pax:", splittedBill);
     const splittedTip = splittedBill * store.tipPercentage/100;
-    console.log("tip pax:", splittedTip);
     const splittedTippedPayment = splittedBill + splittedTip;
-    console.log("tipped bill pax:", splittedTippedPayment);
     // return two final results
     return [
         finalizeResult(splittedTip),
@@ -104,7 +100,6 @@ function handleNumberInput (event) {
     const id = event.target.id || event.target.name;
     const value = event.target.value;
     const validity = event.target.checkValidity();
-    console.log("INPUT:", id, value, validity);
 
     // automatic checked when custom input is filled out
     if (id === "custom-tip-input") customTipRadioButton.checked = true;
@@ -117,7 +112,6 @@ function handleNumberInput (event) {
 
     // ---  CALCULATE
     const [tipAmountPerPerson, totalAmountPerPerson] = splitBill(INPUT);
-    console.log("result:", tipAmountPerPerson, totalAmountPerPerson);
 
     // ---  SHOW RESULTS
     showResult(
