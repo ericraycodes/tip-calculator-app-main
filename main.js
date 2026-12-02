@@ -35,6 +35,7 @@ const STORE = {
 
 // ##   DOM NODES
 const billInput = document.getElementById("bill-input");
+const numberOfPeopleInput = document.getElementById("number-of-people-input");
 
 
 // ##   HELPER FUNCTIONS
@@ -110,3 +111,4 @@ function handleInput(event) {
 
 // ##   USER EVENTS
 billInput.addEventListener("input", handleInput);
+numberOfPeopleInput.addEventListener("input", handleInput);
