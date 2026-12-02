@@ -86,7 +86,7 @@ const indicateInputValidity = (id, value, validity) => {
         indicatorNode.classList.remove("invalid");
 
         // Though valid, input cannot be zero
-        // Indicate for not-empty input but is still zero in value
+        // Inputs that are zero in value are indicated
         // Custom tip can be zero, will not be indicated for a value of zero input
         const isInputNotEmptyButZero = value!=="" && Number(value)===0;
         const isInputCustomTip = id==="custom-tip-input";
