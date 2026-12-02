@@ -36,6 +36,7 @@ const STORE = {
 // ##   DOM NODES
 const billInput = document.getElementById("bill-input");
 const numberOfPeopleInput = document.getElementById("number-of-people-input");
+const customTipInput = document.getElementById("custom-tip-input");
 
 
 // ##   HELPER FUNCTIONS
@@ -86,8 +87,10 @@ const indicateInputValidity = (id, value, validity) => {
 
         // Though valid, input cannot be zero
         // Indicate for not-empty input but is still zero in value
+        // Custom tip can be zero, will not be indicated for a value of zero input
         const isInputNotEmptyButZero = value!=="" && Number(value)===0;
-        if (isInputNotEmptyButZero) indicatorNode.classList.add("zero");
+        const isInputCustomTip = id==="custom-tip-input";
+        if (isInputNotEmptyButZero && !isInputCustomTip) indicatorNode.classList.add("zero");
         else indicatorNode.classList.remove("zero");
     }
 };
@@ -112,3 +115,4 @@ function handleInput(event) {
 // ##   USER EVENTS
 billInput.addEventListener("input", handleInput);
 numberOfPeopleInput.addEventListener("input", handleInput);
+customTipInput.addEventListener("input", handleInput);
