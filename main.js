@@ -63,6 +63,33 @@ const storeValidInput = (id, value, validity) => {
     STORE[storeProperty] = validity ? Number(value): 0;
     console.log("STORE:", STORE);
 };
+const indicateInputValidity = (id, value, validity) => {
+    /**
+     * id, value: type string
+     * validity: boolean
+     */
+
+    // DOM node that will indicate validity in the UI
+    const indicatorNode = document.getElementById(id + "-label");
+        
+    // when input is invalid, add indicator
+    if (!validity) {
+        indicatorNode.classList.add("invalid");
+        // zero input is still on the valid side on input
+        indicatorNode.classList.remove("zero");
+    }
+    // when input is valid
+    else if (validity) {
+        // remove invalid indicator
+        indicatorNode.classList.remove("invalid");
+
+        // Though valid, input cannot be zero
+        // Indicate for not-empty input but is still zero in value
+        const isInputNotEmptyButZero = value!=="" && Number(value)===0;
+        if (isInputNotEmptyButZero) indicatorNode.classList.add("zero");
+        else indicatorNode.classList.remove("zero");
+    }
+};
 
 
 // ##   EVENT HANDLERS
@@ -75,6 +102,9 @@ function handleInput(event) {
 
     // ---  STORE VALID INPUT
     storeValidInput(id, value, validity);
+
+    // ---  INDICATE INPUT VALIDITY IN THE UI
+    indicateInputValidity(id, value, validity);
 }
 
 
