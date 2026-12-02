@@ -37,6 +37,34 @@ const STORE = {
 const billInput = document.getElementById("bill-input");
 
 
+// ##   HELPER FUNCTIONS
+const storeValidInput = (id, value, validity) => {
+    /**
+     * id, value: type string
+     * validity: boolean
+     */
+
+    // see which store property the input belongs
+    let storeProperty;
+    switch (true) {
+        case /bill/.test(id):
+            storeProperty = "bill";
+            break;
+        case /tip/.test(id):
+            storeProperty = "tip";
+            break;
+        case /people/.test(id):
+            storeProperty = "split";
+            break;
+        default: break;
+    }
+
+    // update store when valid; or revert to zero otherwise
+    STORE[storeProperty] = validity ? Number(value): 0;
+    console.log("STORE:", STORE);
+};
+
+
 // ##   EVENT HANDLERS
 function handleInput(event) {
     // ---  COLLECT INPUT
@@ -44,6 +72,9 @@ function handleInput(event) {
     const value = event.target.value;
     const validity = event.target.checkValidity();
     console.log("input:", id, value, validity);
+
+    // ---  STORE VALID INPUT
+    storeValidInput(id, value, validity);
 }
 
 
