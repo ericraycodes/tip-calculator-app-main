@@ -23,3 +23,11 @@
  *      - Payment: splitted bill plus the tip
  *  UI: Reflect the two results of calculation
  */
+
+
+// ##   INPUT STORE
+const STORE = {
+    bill:   "0",    // bill amount
+    tip:    "0",    // tip percentage
+    split:  "0"     // number of people paying
+};
