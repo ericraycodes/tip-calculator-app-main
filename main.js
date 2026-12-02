@@ -31,3 +31,21 @@ const STORE = {
     tip:    "0",    // tip percentage
     split:  "0"     // number of people paying
 };
+
+
+// ##   DOM NODES
+const billInput = document.getElementById("bill-input");
+
+
+// ##   EVENT HANDLERS
+function handleInput(event) {
+    // ---  COLLECT INPUT
+    const id = event.target.id;
+    const value = event.target.value;
+    const validity = event.target.checkValidity();
+    console.log("input:", id, value, validity);
+}
+
+
+// ##   USER EVENTS
+billInput.addEventListener("input", handleInput);
