@@ -37,6 +37,8 @@ const totalAmountPerPersonOutput = document.getElementById("total-amount-per-per
 const billInput = document.getElementById("bill-input");
 const numberOfPeopleInput = document.getElementById("number-of-people-input");
 const customTipInput = document.getElementById("custom-tip-input");
+const tipSelection = document.getElementById("tip-selection");
+const customTipRadio = document.getElementById("custom-tip-radio");
 
 
 // ##   HELPER FUNCTIONS
@@ -94,12 +96,43 @@ function runCalculator(event) {
     // ---  UPDATE UI
     updateUI(result);
 }
+function handleChange(event) {
+    // only radio buttons proceed to logic
+    console.log("change:", event.target)
+    const target = event.target;
+    if (target.name === "tip") {
+        // dummy event object, pass to handleinput
+        const dummyEventObject = {
+            target: {
+                id: target.name,
+                value: target.value==="custom" ? customTipInput.value : target.value,
+                checkValidity: function() {
+                    return target.value==="custom" ? customTipInput.checkValidity() : true;
+                }
+            }
+        };
+        runCalculator(dummyEventObject);
+    }
+}
+function handleFocus(event) {
+    // radio button associated with the custom tip is selected
+    customTipRadio.checked = true;
+
+    // create a dummy event object pointing to the custom tip radio button
+    // pass it to handleChange() to execute similar logic with other tip selection
+    const dummyEventObject = {
+        target: customTipRadio
+    }
+    handleChange(dummyEventObject);
+}
 
 
 // ##   USER INPUTS
 billInput.addEventListener("input", runCalculator);
 numberOfPeopleInput.addEventListener("input", runCalculator);
 customTipInput.addEventListener("input", runCalculator);
+tipSelection.addEventListener("change", handleChange);
+customTipInput.addEventListener("focus", handleFocus);
 
 
 // ##   IIFE, RUN ON PAGE LOAD
