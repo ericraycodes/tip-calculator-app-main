@@ -101,7 +101,7 @@ function handleChange(event) {
     console.log("change:", event.target)
     const target = event.target;
     if (target.name === "tip") {
-        // dummy event object, pass to handleinput
+        // dummy event object, pass to runCalculator
         const dummyEventObject = {
             target: {
                 id: target.name,
