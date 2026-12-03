@@ -45,6 +45,13 @@ const customTipRadio = document.getElementById("custom-tip-radio");
 const splitBill = (data) => {
     // no calculation when neither bill amount or number of people paying has valid values
     if (!data.bill || !data.split) return [0, 0];
+    // sufficient valid data
+    else {
+        const splittedBill = data.bill / data.split;
+        const splittedTipAmount = splittedBill * data.tip / 100;
+        const splittedTippedBill = splittedBill + splittedTipAmount;
+        return [splittedTipAmount, splittedTippedBill];
+    }
 };
 const updateUI = (result) => {
     [tipAmountPerPersonOutput, totalAmountPerPersonOutput].forEach(
