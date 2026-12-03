@@ -34,6 +34,7 @@ const DATA = {
 // ##   DOM NODES
 const tipAmountPerPersonOutput = document.getElementById("tip-amount-per-person-output");
 const totalAmountPerPersonOutput = document.getElementById("total-amount-per-person-output");
+const billInput = document.getElementById("bill-input");
 
 
 // ##   HELPER FUNCTIONS
@@ -54,12 +55,24 @@ const updateUI = (result) => {
 function runCalculator(event) {
     console.log("<<<    CALCULATOR     >>>");
 
+    // collect input
+    const input = {
+        id: event.target.id,
+        value: event.taret.value,
+        validity: event.target.checkValidity()
+    };
+    console.log("input:", input);
+
     // ---  SPLIT THE BILL
     const result = splitBill(DATA);
 
     // ---  UPDATE UI
     updateUI(result);
 }
+
+
+// ##   USER INPUTS
+billInput.addEventListener("input", runCalculator);
 
 
 // ##   IIFE, RUN ON PAGE LOAD
