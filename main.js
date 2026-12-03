@@ -49,6 +49,26 @@ const updateUI = (result) => {
         }
     );
 };
+const storeValidInput = ({id, value, validity}) => {
+    // which store property is updated
+    let property;
+    switch (true) {
+        case /bill/.test(id):
+            property = "bill";
+            break;
+        case /tip/.test(id):
+            property = "tip";
+            break;
+        case /people/.test(id):
+            property = "split";
+            break;
+        default: break;
+    }
+
+    // update store
+    DATA[property] = validity ? Number(value): 0;
+    console.log("update store:", DATA);
+};
 
 
 // ##   MAIN LOGIC
@@ -62,6 +82,9 @@ function runCalculator(event) {
         validity: event.target.checkValidity()
     };
     console.log("input:", input);
+
+    // ---  STORE VALID DATA
+    storeValidInput(input);
 
     // ---  SPLIT THE BILL
     const result = splitBill(DATA);
