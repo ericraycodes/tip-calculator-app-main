@@ -29,3 +29,41 @@ const DATA = {
     tip:    0,
     split:  0
 };
+
+
+// ##   DOM NODES
+const tipAmountPerPersonOutput = document.getElementById("tip-amount-per-person-output");
+const totalAmountPerPersonOutput = document.getElementById("total-amount-per-person-output");
+
+
+// ##   HELPER FUNCTIONS
+const splitBill = (data) => {
+    // no calculation when neither bill amount or number of people paying has valid values
+    if (!data.bill || !data.split) return [0, 0];
+};
+const updateUI = (result) => {
+    [tipAmountPerPersonOutput, totalAmountPerPersonOutput].forEach(
+        (node, i) => {
+            node.textContent = result[i]===0 ? "0.00" : result[i];
+        }
+    );
+};
+
+
+// ##   MAIN LOGIC
+function runCalculator(event) {
+    console.log("<<<    CALCULATOR     >>>");
+
+    // ---  SPLIT THE BILL
+    const result = splitBill(DATA);
+
+    // ---  UPDATE UI
+    updateUI(result);
+}
+
+
+// ##   IIFE, RUN ON PAGE LOAD
+(() => {
+    console.log("PAGE LOAD");
+    runCalculator();
+}) ();
