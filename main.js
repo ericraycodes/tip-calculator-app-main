@@ -73,9 +73,9 @@ const indicateInputValidity = (id, value, validity) => {
      * validity: boolean
      */
 
-    // tip value from a radio button are always valid
-    if (id === "tip") return;
-
+    // no validity indication for preset tips, unless a custom tip
+    if (id==="tip") return;
+    
     // DOM node that will indicate validity in the UI
     const indicatorNode = document.getElementById(id + "-label");
         
@@ -124,18 +124,20 @@ function handleChange(event) {
         const dummyEventObject = {
             target: {
                 id: target.name,
-                value: target.value,
+                value: target.value==="custom" ? customTipInput.value : target.value,
                 checkValidity: function() {
-                    return true;
+                    return target.value==="custom" ? customTipInput.checkValidity() : true;
                 }
             }
         };
         handleInput(dummyEventObject);
     }
 }
-function handleFocus() {
+function handleFocus(event) {
     // radio button associated with the custom tip is selected
     customTipRadio.checked = true;
+    // pass to handleChage, because there is a change in selection
+    handleChange(event);
 }
 
 
