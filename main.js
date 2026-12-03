@@ -35,6 +35,8 @@ const DATA = {
 const tipAmountPerPersonOutput = document.getElementById("tip-amount-per-person-output");
 const totalAmountPerPersonOutput = document.getElementById("total-amount-per-person-output");
 const billInput = document.getElementById("bill-input");
+const numberOfPeopleInput = document.getElementById("number-of-people-input");
+const customTipInput = document.getElementById("custom-tip-input");
 
 
 // ##   HELPER FUNCTIONS
@@ -96,6 +98,8 @@ function runCalculator(event) {
 
 // ##   USER INPUTS
 billInput.addEventListener("input", runCalculator);
+numberOfPeopleInput.addEventListener("input", runCalculator);
+customTipInput.addEventListener("input", runCalculator);
 
 
 // ##   IIFE, RUN ON PAGE LOAD
