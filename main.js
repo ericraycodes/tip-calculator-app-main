@@ -38,6 +38,7 @@ const billInput = document.getElementById("bill-input");
 const numberOfPeopleInput = document.getElementById("number-of-people-input");
 const customTipInput = document.getElementById("custom-tip-input");
 const tipSelection = document.getElementById("tip-selection");
+const customTipRadio = document.getElementById("custom-tip-radio");
 
 
 // ##   HELPER FUNCTIONS
@@ -132,10 +133,15 @@ function handleChange(event) {
         handleInput(dummyEventObject);
     }
 }
+function handleFocus() {
+    // radio button associated with the custom tip is selected
+    customTipRadio.checked = true;
+}
 
 
 // ##   USER EVENTS
 billInput.addEventListener("input", handleInput);
 numberOfPeopleInput.addEventListener("input", handleInput);
 customTipInput.addEventListener("input", handleInput);
+customTipInput.addEventListener("focus", handleFocus);
 tipSelection.addEventListener("change", handleChange);
