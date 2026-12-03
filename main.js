@@ -21,3 +21,11 @@
  *      - Payment: splitted bill plus the tip
  *  UI: Reflect the two results of calculation
  */
+
+
+// ##   DATA STORE
+const DATA = {
+    bill:   0,
+    tip:    0,
+    split:  0
+};
