@@ -78,7 +78,7 @@ function runCalculator(event) {
     // collect input
     const input = {
         id: event.target.id,
-        value: event.taret.value,
+        value: event.target.value,
         validity: event.target.checkValidity()
     };
     console.log("input:", input);
