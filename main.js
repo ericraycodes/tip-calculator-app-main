@@ -37,6 +37,7 @@ const STORE = {
 const billInput = document.getElementById("bill-input");
 const numberOfPeopleInput = document.getElementById("number-of-people-input");
 const customTipInput = document.getElementById("custom-tip-input");
+const tipSelection = document.getElementById("tip-selection");
 
 
 // ##   HELPER FUNCTIONS
@@ -70,6 +71,9 @@ const indicateInputValidity = (id, value, validity) => {
      * id, value: type string
      * validity: boolean
      */
+
+    // tip value from a radio button are always valid
+    if (id === "tip") return;
 
     // DOM node that will indicate validity in the UI
     const indicatorNode = document.getElementById(id + "-label");
@@ -110,9 +114,28 @@ function handleInput(event) {
     // ---  INDICATE INPUT VALIDITY IN THE UI
     indicateInputValidity(id, value, validity);
 }
+function handleChange(event) {
+    // only radio buttons proceed to logic
+    console.log("change:", event.target)
+    const target = event.target;
+    if (target.name === "tip") {
+        // dummy event object, pass to handleinput
+        const dummyEventObject = {
+            target: {
+                id: target.name,
+                value: target.value,
+                checkValidity: function() {
+                    return true;
+                }
+            }
+        };
+        handleInput(dummyEventObject);
+    }
+}
 
 
 // ##   USER EVENTS
 billInput.addEventListener("input", handleInput);
 numberOfPeopleInput.addEventListener("input", handleInput);
 customTipInput.addEventListener("input", handleInput);
+tipSelection.addEventListener("change", handleChange);
