@@ -78,5 +78,6 @@ billInput.addEventListener("input", runCalculator);
 // ##   IIFE, RUN ON PAGE LOAD
 (() => {
     console.log("PAGE LOAD");
-    runCalculator();
+    const result = splitBill(DATA);
+    updateUI(result);
 }) ();
