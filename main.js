@@ -73,6 +73,38 @@ const storeValidInput = ({id, value, validity}) => {
     DATA[property] = validity ? Number(value): 0;
     console.log("update store:", DATA);
 };
+const indicateInputInvalidity = ({id, value, validity}) => {
+    /**
+     * id, value: type string
+     * validity: boolean
+     */
+
+    // no invalidity indication for preset tips, except for a custom tip
+    if (id==="tip") return;
+    
+    // DOM node that will indicate invalidity in the UI
+    const indicatorNode = document.getElementById(id + "-label");
+        
+    // when input is invalid
+    if (!validity) {
+        // show invalid indicator
+        indicatorNode.classList.add("invalid");
+
+        // zero input is indicated on the valid side of input
+        indicatorNode.classList.remove("zero");
+    }
+    // when input is valid
+    else if (validity) {
+        // remove invalid indicator
+        indicatorNode.classList.remove("invalid");
+
+        // Inputs cannot be zero in value, except for the custom tip
+        const isInputZeroValue = value!=="" && Number(value)===0;
+        const isInputNotCustomTip = id!=="custom-tip-input";
+        if (isInputZeroValue && isInputNotCustomTip) indicatorNode.classList.add("zero");
+        else indicatorNode.classList.remove("zero");
+    }
+};
 
 
 // ##   MAIN LOGIC
@@ -89,6 +121,9 @@ function runCalculator(event) {
 
     // ---  STORE VALID DATA
     storeValidInput(input);
+
+    // ---  INVDICATE INVALIDITY IN THE UI
+    indicateInputInvalidity(input);
 
     // ---  SPLIT THE BILL
     const result = splitBill(DATA);
