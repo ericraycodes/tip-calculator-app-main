@@ -28,6 +28,12 @@ const tipSelection = document.getElementById("tip-selection");
 const customTipRadio = document.getElementById("custom-tip-radio");
 
 
+// ##   HANDLERS
+function runCalculator() {
+    console.log(">>>    CALCULATOR");
+}
+
+
 // ##   USER INPUTS
 numericInputs.forEach(node => {
     node.addEventListener("input", () => console.log("listening", node));
