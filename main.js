@@ -19,3 +19,14 @@
  *      @output
  *          show indicator on the UI associated with the invalid input, remove otherwise
  */
+
+
+// ##   DOM NODES
+const numericInputs = document.querySelectorAll("input[type='text']");
+console.log("numeric inputs:", numericInputs);
+
+
+// ##   USER INPUTS
+numericInputs.forEach(node => {
+    node.addEventListener("input", () => console.log("listening", node));
+});
