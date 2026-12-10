@@ -25,10 +25,20 @@
 const numericInputs = document.querySelectorAll("input[type='text']");
 console.log("numeric inputs:", numericInputs);
 const tipSelection = document.getElementById("tip-selection");
+const customTipRadio = document.getElementById("custom-tip-radio");
 
 
 // ##   USER INPUTS
 numericInputs.forEach(node => {
     node.addEventListener("input", () => console.log("listening", node));
+    if (node.id === "custom-tip-input") {
+        console.log("custom?", node);
+        node.addEventListener("focus", (e) => {
+            console.log("focused:", e.target);
+            // change in tip selection to the associated custom-tip radio-button
+            customTipRadio.checked = true;
+            console.log("change", customTipRadio, customTipRadio.checked);
+        });
+    }
 });
 tipSelection.addEventListener("change", (e) => console.log("change", e.target, e.target.checked));
