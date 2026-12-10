@@ -24,9 +24,11 @@
 // ##   DOM NODES
 const numericInputs = document.querySelectorAll("input[type='text']");
 console.log("numeric inputs:", numericInputs);
+const tipSelection = document.getElementById("tip-selection");
 
 
 // ##   USER INPUTS
 numericInputs.forEach(node => {
     node.addEventListener("input", () => console.log("listening", node));
 });
+tipSelection.addEventListener("change", (e) => console.log("change", e.target, e.target.checked));
