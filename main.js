@@ -37,6 +37,10 @@ const DATA = {
 };
 
 
+// ##   DOM NODES
+const outputNodes = document.querySelectorAll("output");
+
+
 // ##   HELPER FUNCTIONS
 function splitBill(data) {
     console.log("split bill");
@@ -60,10 +64,17 @@ function splitBill(data) {
         return result; 
     }
 }
+function updateUI(result) {
+    console.log("update UI");
+    result.forEach((value, i) => {
+        outputNodes[i].textContent = value!==0 ? value:"0.00";
+    });
+}
 
 
 // ##   INITIAL UI
 (() => {
     console.log("---    initial UI");
     const result = splitBill(DATA);
+    updateUI(result);
 })();
