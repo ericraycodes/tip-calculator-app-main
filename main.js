@@ -34,4 +34,36 @@ const DATA = {
     bill:   0,
     tip:    0,
     split:  0,
+};
+
+
+// ##   HELPER FUNCTIONS
+function splitBill(data) {
+    console.log("split bill");
+    // no calculation when neither bill amount or number of people paying has valid values
+    if (!data.bill || !data.split) {
+        const result = [0, 0]
+        console.log("insufficient data", result)
+        return result;
+    }
+    // sufficient valid data
+    else {
+        const splittedBill = data.bill / data.split;
+        const splittedTipAmount = splittedBill * data.tip / 100;
+        const splittedTippedBill = splittedBill + splittedTipAmount;
+        // round off result to two decimal figures
+        const result = [
+            splittedTipAmount, 
+            splittedTippedBill
+        ].map(amount => Math.round(amount*100)/100);
+        console.log(result);
+        return result; 
+    }
 }
+
+
+// ##   INITIAL UI
+(() => {
+    console.log("---    initial UI");
+    const result = splitBill(DATA);
+})();
