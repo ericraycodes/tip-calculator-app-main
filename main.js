@@ -27,3 +27,11 @@
  *  6.  Successful calculation updates UI.
  *  7.  Recycle loop.
  */
+
+
+// ##   DATA STORE
+const DATA = {
+    bill:   0,
+    tip:    0,
+    split:  0,
+}
