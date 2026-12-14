@@ -39,6 +39,8 @@ const DATA = {
 
 // ##   DOM NODES
 const outputNodes = document.querySelectorAll("output");
+const numericInputs = document.querySelectorAll("input[type='text']");
+console.log("numeric inputs:", numericInputs);
 
 
 // ##   HELPER FUNCTIONS
@@ -72,9 +74,21 @@ function updateUI(result) {
 }
 
 
+// ##   EVENT HANDLERS
+function handleInput(event) {
+    console.log("handle input", event.target);
+}
+
+
 // ##   INITIAL UI
 (() => {
     console.log("---    initial UI");
     const result = splitBill(DATA);
     updateUI(result);
 })();
+
+
+// ##   USER EVENTS
+numericInputs.forEach(node => {
+    node.addEventListener("input", handleInput);
+});
