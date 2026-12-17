@@ -72,11 +72,40 @@ function updateUI(result) {
         outputNodes[i].textContent = value!==0 ? value:"0.00";
     });
 }
+function storeValidInput(id, value, validity) {
+    // which store property is updated
+    let property;
+
+    switch (true) {
+        case /bill/.test(id):
+            property = "bill";
+            break;
+        case /people/.test(id):
+            property = "split";
+            break;
+        default: break;
+    }
+
+    // update store: invalids reverts associated property to zero value
+    DATA[property] = validity? Number(value) : 0;
+    console.log("store input:", DATA);
+}
 
 
 // ##   EVENT HANDLERS
 function handleInput(event) {
     console.log("handle input", event.target);
+
+    // input details
+    const id = event.target.id;
+    const value = event.target.value;
+    const validity = event.target.checkValidity();
+
+    // custom input is on the tip selection logic
+    if (id === "custom-tip-input") return;
+
+    // store to data store when valid
+    storeValidInput(id, value, validity);
 }
 
 
