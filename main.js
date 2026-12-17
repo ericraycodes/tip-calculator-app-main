@@ -72,6 +72,10 @@ function updateUI(result) {
         outputNodes[i].textContent = value!==0 ? value:"0.00";
     });
 }
+function calculateData() {
+    const result = splitBill(DATA);
+    updateUI(result);
+}
 function storeValidInput(id, value, validity) {
     // which store property is updated
     let property;
@@ -112,8 +116,7 @@ function handleInput(event) {
 // ##   INITIAL UI
 (() => {
     console.log("---    initial UI");
-    const result = splitBill(DATA);
-    updateUI(result);
+    calculateData();
 })();
 
 
