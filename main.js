@@ -110,6 +110,9 @@ function handleInput(event) {
 
     // store to data store when valid
     storeValidInput(id, value, validity);
+
+    // calculate
+    calculateData();
 }
 
 
