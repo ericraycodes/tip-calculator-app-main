@@ -35,6 +35,7 @@
  *          - store as data when valid
  *          - @indicate when invalid
  *          - @calculate attempt
+ *      c. render initial UI
  *  2.  @calculate attempt for splitted bill on every input:
  *      a. ON user input, current valid inputs are stored to data-store (data update).
  *      b. Sufficient data produce results.
@@ -63,9 +64,16 @@ const DATA = {
 
 // ##   DOM NODES
 const numericInputs = document.querySelectorAll("input[type='text']");
+const outputNodes = document.querySelectorAll("output");
 
 
 // ##   HELPER FUNCTIONS
+const updateUI = (result) => {
+    console.log("hf ---     update UI");
+    result.forEach((value, i) => {
+        outputNodes[i].textContent = value!==0 ? value:"0.00";
+    });
+}
 const splitBill = (data) => {
     console.log("hf ---     split bill");
 
