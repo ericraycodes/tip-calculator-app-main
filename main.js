@@ -31,6 +31,10 @@
  *  1.  Initial Data and initial UI:
  *      a.  Data (with zero initial values).
  *      b.  @autocalculate on page load/reload when browsers retain inputs.
+ *          - check for existing inputs
+ *          - store as data when valid
+ *          - @indicate when invalid
+ *          - @calculate attempt
  *  2.  @calculate attempt for splitted bill on every input:
  *      a. ON user input, current valid inputs are stored to data-store (data update).
  *      b. Sufficient data produce results.
