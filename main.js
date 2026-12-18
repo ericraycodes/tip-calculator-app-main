@@ -66,6 +66,31 @@ const numericInputs = document.querySelectorAll("input[type='text']");
 
 
 // ##   HELPER FUNCTIONS
+const splitBill = (data) => {
+    console.log("hf ---     split bill");
+
+    // no calculation when neither bill amount or number of people paying has valid values
+    if (!data.bill || !data.split) {
+        const result = [0, 0]
+        console.log("insufficient data", result)
+        return result;
+    }
+    // sufficient valid data
+    else {
+        const splittedBill = data.bill / data.split;
+        const splittedTipAmount = splittedBill * data.tipPercentage / 100;
+        const splittedTippedBill = splittedBill + splittedTipAmount;
+        // round off result to two decimal figures
+        const result = [
+            splittedTipAmount, 
+            splittedTippedBill
+        ].map(amount => Math.round(amount*100)/100);
+        
+        // update data
+        [data.splittedTip, data.splittedBill] = result;
+        console.log(DATA);
+    }
+}
 const storeValidInputs = (id, value, validity) => {
     console.log("hf ---     store valids");
 
@@ -95,7 +120,7 @@ const checkInputs = () => {
     // check for checked tip
     const checkedTipPercentage = document.querySelector("input[type='radio']:checked");
     // when retained tip is not custom, store as valid tip %
-    if (checkedTipPercentage.value!=="custom") {
+    if (checkedTipPercentage.value !== "custom") {
         storeValidInputs(
             checkedTipPercentage.name,
             checkedTipPercentage.value,
@@ -112,4 +137,3 @@ const checkInputs = () => {
         storeValidInputs(node.id, node.value, node.checkValidity());
     });
 };
-checkInputs();
