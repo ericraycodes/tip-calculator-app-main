@@ -94,8 +94,8 @@ const splitBill = (data) => {
         ].map(amount => Math.round(amount*100)/100);
         
         // update data
-        [data.splittedTip, data.splittedBill] = result;
-        console.log(DATA);
+        data.splittedBill = result;
+        console.log(result);
     }
 }
 const storeValidInputs = (id, value, validity) => {
