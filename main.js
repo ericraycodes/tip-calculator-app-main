@@ -59,3 +59,22 @@ const DATA = {
     splittedTip:    0,
     splittedBill:   0,
 }
+
+
+// ##   DOM NODES
+const numericInputs = document.querySelectorAll("input[type='text']");
+
+
+// ##   HELPER FUNCTIONS
+const checkInputs = () => {
+    console.log("hf ---    checking inputs");
+
+    // for numeric inputs
+    numericInputs.forEach(node => {
+        // don't include <#custom-tip-input>
+        if (node.id === "custom-tip-input") return;
+
+        // store as data
+        console.log("storing...");
+    });
+};
