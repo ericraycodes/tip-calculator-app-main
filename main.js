@@ -43,4 +43,15 @@
  *      b. empty input fields, no tip selection
  *      c. results on the UI reverts to placeholder
  *  5.  App will loop on page load or on user interaction.
- */
+ */ 
+
+
+// ##   DATA STORE
+const DATA = {
+    bill:   0,
+    tipPercentage:  0,
+    split:  0,
+    // splitted values are per person
+    splittedTip:    0,
+    splittedBill:   0,
+}
