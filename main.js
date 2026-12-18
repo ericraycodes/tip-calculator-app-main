@@ -56,10 +56,9 @@ const DATA = {
     bill:   0,
     tipPercentage:  0,
     split:  0,
-    // splitted values are per person
-    splittedTip:    0,
-    splittedBill:   0,
-}
+    // splitted values per person: [tip amount, bill amount]
+    splittedBill: [0, 0]
+};
 
 
 // ##   DOM NODES
