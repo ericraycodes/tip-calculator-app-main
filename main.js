@@ -94,6 +94,14 @@ const checkInputs = () => {
 
     // check for checked tip
     const checkedTipPercentage = document.querySelector("input[type='radio']:checked");
+    // when retained tip is not custom, store as valid tip %
+    if (checkedTipPercentage.value!=="custom") {
+        storeValidInputs(
+            checkedTipPercentage.name,
+            checkedTipPercentage.value,
+            true
+        );
+    }
 
     // for numeric inputs
     numericInputs.forEach(node => {
