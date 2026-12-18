@@ -66,6 +66,26 @@ const numericInputs = document.querySelectorAll("input[type='text']");
 
 
 // ##   HELPER FUNCTIONS
+const storeValidInputs = (id, value, validity) => {
+    console.log("hf ---     store valids");
+
+     // which store property is updated
+    let property;
+
+    switch (true) {
+        case /bill/.test(id):
+            property = "bill";
+            break;
+        case /people/.test(id):
+            property = "split";
+            break;
+        default: break;
+    }
+
+    // update store: invalids reverts associated property to zero value
+    DATA[property] = validity? Number(value) : 0;
+    console.log(DATA);
+};
 const checkInputs = () => {
     console.log("hf ---    checking inputs");
 
@@ -75,6 +95,6 @@ const checkInputs = () => {
         if (node.id === "custom-tip-input") return;
 
         // store as data
-        console.log("storing...");
+        storeValidInputs(node.id, node.value, node.checkValidity());
     });
 };
