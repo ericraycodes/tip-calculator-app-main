@@ -76,6 +76,9 @@ const storeValidInputs = (id, value, validity) => {
         case /bill/.test(id):
             property = "bill";
             break;
+        case /tip/.test(id):
+            property = "tipPercentage";
+            break;
         case /people/.test(id):
             property = "split";
             break;
@@ -89,12 +92,16 @@ const storeValidInputs = (id, value, validity) => {
 const checkInputs = () => {
     console.log("hf ---    checking inputs");
 
+    // check for checked tip
+    const checkedTipPercentage = document.querySelector("input[type='radio']:checked");
+
     // for numeric inputs
     numericInputs.forEach(node => {
-        // don't include <#custom-tip-input>
-        if (node.id === "custom-tip-input") return;
+        // only include <#custom-tip-input> when <#custom-tip-radio> is selected
+        if (node.id==="custom-tip-input" && checkedTipPercentage.value!=="custom") return;
 
         // store as data
         storeValidInputs(node.id, node.value, node.checkValidity());
     });
 };
+checkInputs();
