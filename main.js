@@ -144,3 +144,11 @@ const checkInputs = () => {
         storeValidInputs(node.id, node.value, node.checkValidity());
     });
 };
+
+
+// ##   RUN ON INITIAL LOAD/RELOAD
+(() => {
+    checkInputs();
+    splitBill(DATA);
+    updateUI(DATA.splittedBill);
+})();
